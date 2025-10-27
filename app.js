@@ -75,6 +75,8 @@ function Controls({ onDeal5, onDeal7, onReset, onToss }) {
       <button onClick={onReset}>Reset</button>
       <button onClick={onToss}>Toss</button>
       <button onClick={onRegroup}>Regroup</button>
+      <button onClick={onWildcard}>Wildcard</button>
+
 
     </div>
   );
@@ -164,12 +166,13 @@ function resetAll() {
   }
 
   // Wildcard
-  function addWildcard() {
-    const suit = SUITS[Math.floor(Math.random()*SUITS.length)];
-    const value = VALUES[Math.floor(Math.random()*VALUES.length)];
-    const card = {id:value+suit+Math.random(), value, suit, wildcard:true};
-    setHand([...hand, card]);
-  }
+ function wildcard() {
+  const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
+  const value = VALUES[Math.floor(Math.random() * VALUES.length)];
+  const newCard = { id: value + suit + Math.random(), suit, value };
+  setHand([...hand, newCard]);
+}
+
 
   // Regroup
   function regroup() {
