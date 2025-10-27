@@ -14,7 +14,6 @@ function createDeck() {
 }
 
 
-// Shuffle array
 function shuffle(array) {
   const arr = [...array];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -23,6 +22,7 @@ function shuffle(array) {
   }
   return arr;
 }
+
 
 // Card Component
 function Card({ card, onClick, isPicked }) {
