@@ -74,6 +74,8 @@ function Controls({ onDeal5, onDeal7, onReset, onToss }) {
       <button onClick={onDeal7}>Deal 7</button>
       <button onClick={onReset}>Reset</button>
       <button onClick={onToss}>Toss</button>
+      <button onClick={onRegroup}>Regroup</button>
+
     </div>
   );
 }
@@ -171,9 +173,9 @@ function resetAll() {
 
   // Regroup
   function regroup() {
-    setHand(shuffle([...hand]));
-    setPicked(null);
-  }
+  setHand(shuffle(hand));
+}
+
 
   return (
     <div className="app">
