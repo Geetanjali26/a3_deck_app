@@ -78,8 +78,6 @@ h1 {
   justify-content: center;
 }
 
-
-
 .card .top {
   text-align: left;
   font-size: 18px;
@@ -99,3 +97,16 @@ h1 {
   font-weight: bold;
   color: #333;
 }
+button {
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #666;
+  color: white;
+}
+

@@ -50,18 +50,16 @@ function DeckBox({ remaining, onDraw }) {
 
 
 // Control Buttons Component
-function Controls({ onDeal5, onDeal7, onReset, onToss, onWildcard, onRegroup, hasPicked }) {
+function Controls({ onDeal5, onDeal7, onReset }) {
   return (
     <div className="controls">
       <button onClick={onDeal5}>Deal 5</button>
       <button onClick={onDeal7}>Deal 7</button>
       <button onClick={onReset}>Reset</button>
-      <button onClick={onToss} disabled={!hasPicked}>Toss</button>
-      <button onClick={onWildcard}>Wildcard</button>
-      <button onClick={onRegroup}>Regroup</button>
     </div>
   );
 }
+
 
 // Main App
 function App() {
