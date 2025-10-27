@@ -67,16 +67,23 @@ function DeckBox({ remaining, onDraw }) {
 
 
 // Control Buttons Component
-function Controls({ onDeal5, onDeal7, onReset }) {
+function Controls({ onDeal5, onDeal7, onReset, onToss }) {
   return (
     <div className="controls">
       <button onClick={onDeal5}>Deal 5</button>
       <button onClick={onDeal7}>Deal 7</button>
       <button onClick={onReset}>Reset</button>
+      <button onClick={onToss}>Toss</button>
     </div>
-    
   );
 }
+function tossCard() {
+  if (!pickedCard) return;
+  setHand(hand.filter(c => c.id !== pickedCard.id));
+  setPickedCard(null);
+}
+
+
 
 
 // Main App
