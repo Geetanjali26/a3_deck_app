@@ -69,11 +69,12 @@ function App() {
   const [hand, setHand] = React.useState([]);
 
   return (
-    <div className="app">
-      <h1>Deck Manipulator</h1>
-      <p>Deck size: {deck.length}</p>
-      <p>Hand size: {hand.length}</p>
+    <div className="hand">
+        {hand.map((c) => (
+            <Card key={c.id} suit={c.suit} value={c.value} />
+        ))}
     </div>
+
   );
 }
 
