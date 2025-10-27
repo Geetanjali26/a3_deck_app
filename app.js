@@ -80,14 +80,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
   // Draw one random card
   function drawCard() {
-    if(deck.length === 0) return;
-    const idx = Math.floor(Math.random() * deck.length);
-    const card = deck[idx];
-    const newDeck = [...deck];
-    newDeck.splice(idx,1);
-    setDeck(newDeck);
-    setHand([...hand, card]);
-  }
+  if (deck.length === 0) return;
+  const index = Math.floor(Math.random() * deck.length);
+  const card = deck[index];
+  const newDeck = deck.filter((_, i) => i !== index);
+  setDeck(newDeck);
+  setHand([...hand, card]);
+}
+ 
 
   // Deal N cards
   function deal(n) {
