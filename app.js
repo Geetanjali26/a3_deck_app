@@ -25,16 +25,19 @@ function shuffle(array) {
 
 
 // Card Component
-function Card({ card, onClick, isPicked }) {
-  const redSuit = card.suit === '♥' || card.suit === '♦';
+function Card({ suit, value, picked, onClick }) {
+  const red = suit === '♥' || suit === '♦';
   return (
-    <div className={`card ${isPicked ? 'picked' : ''}`} onClick={() => onClick(card.id)}>
-      <div className={`top ${redSuit ? 'suit red' : ''}`}>{card.value}{card.suit}</div>
-      <div className={`bottom ${redSuit ? 'suit red' : ''}`}>{card.suit}{card.value}</div>
-      {card.wildcard && <div style={{position:"absolute",top:"5px",right:"5px",fontSize:"10px"}}>W</div>}
+    <div
+      className={`card ${picked ? 'picked' : ''}`}
+      style={{ color: red ? 'red' : 'black' }}
+      onClick={onClick}
+    >
+      {value}{suit}
     </div>
   );
 }
+
 
 // Deck Component
 function DeckBox({ remaining, onDraw }) {
