@@ -57,6 +57,7 @@ function Controls({ onDeal5, onDeal7, onReset }) {
       <button onClick={onDeal7}>Deal 7</button>
       <button onClick={onReset}>Reset</button>
     </div>
+    
   );
 }
 
@@ -93,15 +94,17 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
   // Deal N cards
   function deal(n) {
-    const newDeck = shuffle([...deck, ...hand.filter(c=>!c.wildcard)]);
-    const newHand = [];
-    for(let i=0;i<n && newDeck.length>0;i++){
-      newHand.push(newDeck.pop());
-    }
-    setDeck(newDeck);
-    setHand(newHand);
-    setPicked(null);
-  }
+  const newDeck = shuffle(createDeck());
+  setDeck(newDeck.slice(n));
+  setHand(newDeck.slice(0, n));
+}
+function deal5() { deal(5); }
+function deal7() { deal(7); }
+function resetAll() {
+  setDeck(shuffle(createDeck()));
+  setHand([]);
+}
+
 
   // Reset all
   function resetAll() {
