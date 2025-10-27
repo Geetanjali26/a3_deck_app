@@ -56,6 +56,7 @@ function DeckBox({ remaining, onDraw }) {
   );
 }
 
+
 // Component for all the control buttons at the top
 // Each button triggers a different deck or hand action
 function Controls({ onDeal5, onDeal7, onReset, onToss, onRegroup, onWildcard }) {
@@ -123,12 +124,16 @@ function App() {
     }
   }
 
-  // Removes the selected (picked) card from the hand
+  // Removes the selected (picked) card from the hand and gives a alert if none of the card is being selected by the user.
   function tossPicked() {
-    if (!picked) return;
-    setHand(hand.filter(c => c.id !== picked));
-    setPicked(null);
+  if (!picked) {
+    alert("Please pick a card first to toss!");
+    return;
   }
+  setHand(hand.filter(c => c.id !== picked));
+  setPicked(null);
+}
+
 
   // Shuffles the player’s hand without changing which cards they have
   function regroup() {
