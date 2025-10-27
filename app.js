@@ -61,12 +61,18 @@ function Controls({ onDeal5, onDeal7, onReset, onToss, onWildcard, onRegroup, ha
 
 // Main App
 function App() {
+  const [deck, setDeck] = React.useState(shuffle(createDeck()));
+  const [hand, setHand] = React.useState([]);
+
   return (
     <div className="app">
       <h1>Deck Manipulator</h1>
+      <p>Deck size: {deck.length}</p>
+      <p>Hand size: {hand.length}</p>
     </div>
   );
 }
+
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
