@@ -25,18 +25,35 @@ function shuffle(array) {
 
 
 // Card Component
+const [pickedCard, setPickedCard] = React.useState(null);
+
 function Card({ suit, value, picked, onClick }) {
   const red = suit === '♥' || suit === '♦';
   return (
-    <div
-      className={`card ${picked ? 'picked' : ''}`}
-      style={{ color: red ? 'red' : 'black' }}
-      onClick={onClick}
-    >
-      {value}{suit}
-    </div>
+    <Card
+        key={c.id}
+        suit={c.suit}
+        value={c.value}
+        picked={pickedCard?.id === c.id}
+        onClick={() => handleCardClick(c)}
+    />
+
   );
 }
+function handleCardClick(card) {
+  if (!pickedCard) setPickedCard(card);
+  else if (pickedCard.id === card.id) setPickedCard(null);
+  else {
+    const newHand = hand.map(c => {
+      if (c.id === card.id) return pickedCard;
+      if (c.id === pickedCard.id) return card;
+      return c;
+    });
+    setHand(newHand);
+    setPickedCard(null);
+  }
+}
+
 
 
 // Deck Component
