@@ -1,19 +1,18 @@
 const { useState } = React;
 
-// Suits and Values
 const SUITS = ['♥', '♦', '♣', '♠'];
 const VALUES = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
-// Create 52 card deck
 function createDeck() {
   const deck = [];
   for (let s of SUITS) {
     for (let v of VALUES) {
-      deck.push({ id: v + s + Math.random(), value: v, suit: s, wildcard: false });
+      deck.push({ id: `${v}${s}-${Math.random()}`, suit: s, value: v });
     }
   }
   return deck;
 }
+
 
 // Shuffle array
 function shuffle(array) {
