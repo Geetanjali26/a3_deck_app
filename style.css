@@ -49,6 +49,14 @@ h1 {
   align-items: center;
   cursor: pointer;
 }
+.deckbox:hover {
+  background: #666;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
 
 
 .deckbox.empty {
