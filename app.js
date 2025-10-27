@@ -39,11 +39,12 @@ function Card({ card, onClick, isPicked }) {
 // Deck Component
 function DeckBox({ remaining, onDraw }) {
   return (
-    <div className={`deckbox ${remaining===0?'empty':''}`} onClick={remaining>0?onDraw:undefined}>
-      {remaining>0 ? "Deck" : "No Cards Remaining"}
+    <div className="deckbox" onClick={onDraw}>
+      {remaining > 0 ? `Deck (${remaining})` : "No Cards Remaining"}
     </div>
   );
 }
+
 
 // Control Buttons Component
 function Controls({ onDeal5, onDeal7, onReset, onToss, onWildcard, onRegroup, hasPicked }) {

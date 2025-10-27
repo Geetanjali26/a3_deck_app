@@ -39,19 +39,17 @@ h1 {
 }
 
 .deckbox {
-  width: 150px;
-  height: 200px;
-  background: linear-gradient(135deg, #4b4b4b, #2b2b2b);
-  color: white;
-  border-radius: 12px;
+  width: 120px;
+  height: 160px;
+  background: #444;
+  border: 2px solid white;
+  border-radius: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 10px auto;
-  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
   cursor: pointer;
-  font-weight: bold;
 }
+
 
 .deckbox.empty {
   background: #aaa;
