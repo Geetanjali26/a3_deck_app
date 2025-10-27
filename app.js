@@ -62,9 +62,15 @@ function Controls({ onDeal5, onDeal7, onReset, onToss, onWildcard, onRegroup, ha
 
 // Main App
 function App() {
-  const [deck, setDeck] = useState(shuffle(createDeck()));
-  const [hand, setHand] = useState([]);
-  const [picked, setPicked] = useState(null);
+  return (
+    <div className="app">
+      <h1>Deck Manipulator</h1>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
 
   // Draw one random card
   function drawCard() {
