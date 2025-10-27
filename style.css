@@ -14,24 +14,28 @@ body {
   gap: 20px;
 }
 
-
 h1 {
-  color: #333;
+  color: #f8f8f8;
 }
 
 .controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
 .controls button {
   margin: 5px;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
   border: none;
   background: #007bff;
   color: white;
   cursor: pointer;
   transition: 0.2s;
+  font-size: 15px;
 }
 
 .controls button:hover {
@@ -39,8 +43,8 @@ h1 {
 }
 
 .deckbox {
-  width: 120px;
-  height: 160px;
+  width: 140px;
+  height: 180px;
   background: #444;
   border: 2px solid white;
   border-radius: 10px;
@@ -48,22 +52,29 @@ h1 {
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
 }
+
 .deckbox:hover {
   background: #666;
+  transform: scale(1.05);
 }
-.controls {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
 
 .deckbox.empty {
-  background: #aaa;
+  background: #999;
   color: #222;
   cursor: default;
 }
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
 .card {
   width: 60px;
   height: 90px;
@@ -77,44 +88,13 @@ h1 {
   font-weight: bold;
   cursor: pointer;
 }
+
 .card.picked {
   border: 3px solid gold;
-}
-.hand {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.card .top {
-  text-align: left;
-  font-size: 18px;
-}
-
-.card .bottom {
-  text-align: right;
-  font-size: 22px;
-}
-
-.card .suit.red {
-  color: red;
 }
 
 .status {
   margin-top: 20px;
   font-weight: bold;
-  color: #333;
+  color: #ddd;
 }
-button {
-  padding: 10px 20px;
-  margin: 5px;
-  font-size: 16px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-}
-button:hover {
-  background: #666;
-  color: white;
-}
-
