@@ -1,3 +1,4 @@
+// <!-- "StAuth10244: I Geetanjali, 000931939 certify that this material is my original work. No other person's work has been used without due acknowledgement. I have not made my work available to anyone else."-->
 // Import React’s useState hook so we can keep track of changing data inside the app
 const { useState } = React;
 
