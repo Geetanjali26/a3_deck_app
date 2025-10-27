@@ -1,9 +1,12 @@
+// Import React’s useState hook so we can keep track of changing data inside the app
 const { useState } = React;
 
+// These are the four suits and all the card values in a standard deck
 const SUITS = ['♥', '♦', '♣', '♠'];
 const VALUES = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
-// Deck Generation 
+// Function to create a full deck of 52 cards
+// Each card gets a unique ID so React can track it easily
 function createDeck() {
   const deck = [];
   for (let s of SUITS) {
@@ -14,7 +17,8 @@ function createDeck() {
   return deck;
 }
 
-// --- Shuffle Helper ---
+// Helper function to shuffle an array (Fisher–Yates shuffle)
+// It makes sure cards appear in a random order every time
 function shuffle(array) {
   const arr = [...array];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -24,7 +28,8 @@ function shuffle(array) {
   return arr;
 }
 
-// --- Card Component ---
+// Component that displays a single card on the screen
+// It changes color based on the suit and highlights if selected
 function Card({ card, onClick, isPicked }) {
   const red = card.suit === '♥' || card.suit === '♦';
   return (
@@ -38,7 +43,8 @@ function Card({ card, onClick, isPicked }) {
   );
 }
 
-// --- Deck Box Component ---
+// Component representing the deck box that you can click to draw a card
+// It also shows how many cards are left in the deck
 function DeckBox({ remaining, onDraw }) {
   return (
     <div
@@ -50,7 +56,8 @@ function DeckBox({ remaining, onDraw }) {
   );
 }
 
-// --- Controls Component ---
+// Component for all the control buttons at the top
+// Each button triggers a different deck or hand action
 function Controls({ onDeal5, onDeal7, onReset, onToss, onRegroup, onWildcard }) {
   return (
     <div className="controls">
@@ -64,15 +71,17 @@ function Controls({ onDeal5, onDeal7, onReset, onToss, onRegroup, onWildcard }) 
   );
 }
 
-// --- Main App ---
+// Main App component that manages everything
+// Handles deck logic, card drawing, and user interactions
 function App() {
+  // State variables: the deck, the player’s hand, and the selected card (if any)
   const [deck, setDeck] = useState(shuffle(createDeck()));
   const [hand, setHand] = useState([]);
   const [picked, setPicked] = useState(null);
 
-  // Draw one random card
+  // Function that draws one random card from the deck
   function drawCard() {
-    if (deck.length === 0) return;
+    if (deck.length === 0) return; // Do nothing if deck is empty
     const index = Math.floor(Math.random() * deck.length);
     const card = deck[index];
     const newDeck = deck.filter((_, i) => i !== index);
@@ -80,7 +89,7 @@ function App() {
     setHand([...hand, card]);
   }
 
-  // Deal cards
+  // Deals a new hand of n cards and resets everything
   function deal(n) {
     const newDeck = shuffle(createDeck());
     setDeck(newDeck.slice(n));
@@ -88,19 +97,22 @@ function App() {
     setPicked(null);
   }
 
+  // Resets the entire game (fresh deck and empty hand)
   function resetAll() {
     setDeck(shuffle(createDeck()));
     setHand([]);
     setPicked(null);
   }
 
-  // Pick/swap cards
+  // Handles when a card is clicked
+  // First click selects a card; second click swaps it with another
   function onCardClick(id) {
     if (!picked) {
-      setPicked(id);
+      setPicked(id); // Select a card
     } else if (picked === id) {
-      setPicked(null);
+      setPicked(null); // Deselect if same card clicked
     } else {
+      // Swap positions of the two selected cards
       const idx1 = hand.findIndex(c => c.id === picked);
       const idx2 = hand.findIndex(c => c.id === id);
       if (idx1 === -1 || idx2 === -1) return;
@@ -111,19 +123,19 @@ function App() {
     }
   }
 
-  // Toss
+  // Removes the selected (picked) card from the hand
   function tossPicked() {
     if (!picked) return;
     setHand(hand.filter(c => c.id !== picked));
     setPicked(null);
   }
 
-  // Regroup (shuffle hand)
+  // Shuffles the player’s hand without changing which cards they have
   function regroup() {
     setHand(shuffle(hand));
   }
 
-  // Wildcard (add random card)
+  // Adds one random “wildcard” to the hand
   function addWildcard() {
     const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
     const value = VALUES[Math.floor(Math.random() * VALUES.length)];
@@ -131,10 +143,12 @@ function App() {
     setHand([...hand, newCard]);
   }
 
+  // This is what gets rendered on the page
   return (
     <div className="app">
       <h1>Deck Manipulator</h1>
 
+      {/* Control buttons to manage the deck */}
       <Controls
         onDeal5={() => deal(5)}
         onDeal7={() => deal(7)}
@@ -144,8 +158,10 @@ function App() {
         onWildcard={addWildcard}
       />
 
+      {/* The clickable deck box */}
       <DeckBox remaining={deck.length} onDraw={drawCard} />
 
+      {/* Player’s current hand of cards */}
       <div className="hand">
         {hand.map(card => (
           <Card
@@ -157,6 +173,7 @@ function App() {
         ))}
       </div>
 
+      {/* Status bar showing how many cards remain */}
       <div className="status">
         Deck Remaining: {deck.length} | Cards in Hand: {hand.length}
       </div>
@@ -164,4 +181,5 @@ function App() {
   );
 }
 
+// Render the entire app into the HTML <div id="root">
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);

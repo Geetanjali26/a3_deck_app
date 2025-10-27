@@ -1,51 +1,58 @@
+/*  The overall page setup */
 body {
-  font-family: Arial, sans-serif;
-  background: #0b0b0b;
-  color: white;
-  text-align: center;
+  font-family: Arial, sans-serif; /* Clean, readable font */
+  background: #0b0b0b;           /* Dark background for contrast */
+  color: white;                  /* White text stands out on black */
+  text-align: center;            /* Centers most content naturally */
   margin: 0;
   padding: 20px;
 }
 
+/* The main app container */
 .app {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  flex-direction: column;        /* Stack everything vertically */
+  align-items: center;           /* Center everything horizontally */
+  gap: 20px;                     /* Add breathing room between elements */
 }
 
+/* Title styling */
 h1 {
-  color: #f8f8f8;
+  color: #f8f8f8;                /* Slightly off-white to soften contrast */
 }
 
+/* Control buttons area */
 .controls {
   display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
+  gap: 10px;                     /* Space between buttons */
+  justify-content: center;       /* Center the whole button group */
+  flex-wrap: wrap;               /* Wrap buttons nicely if screen is small */
   margin-bottom: 20px;
 }
 
+/* General button look */
 .controls button {
   margin: 5px;
   padding: 8px 14px;
-  border-radius: 8px;
-  border: none;
-  background: #007bff;
+  border-radius: 8px;            /* Smooth rounded corners */
+  border: none;                  /* No harsh borders */
+  background: #007bff;           /* Bright blue, looks active */
   color: white;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.2s;              /* Soft hover transition */
   font-size: 15px;
 }
 
+/* ✨ Hover effect for buttons */
 .controls button:hover {
-  background: #0056b3;
+  background: #0056b3;           /* Darker blue when hovered */
 }
 
+/* The deck box (represents the pile of cards) */
 .deckbox {
   width: 140px;
   height: 180px;
-  background: #444;
+  background: #444;              /* Gray, looks like the back of cards */
   border: 2px solid white;
   border-radius: 10px;
   display: flex;
@@ -56,25 +63,29 @@ h1 {
   transition: 0.3s;
 }
 
+/* When hovering over the deck box */
 .deckbox:hover {
-  background: #666;
-  transform: scale(1.05);
+  background: #666;              /* Lighten up to show interactivity */
+  transform: scale(1.05);        /* Slight zoom-in for a fun effect */
 }
 
+/* When the deck is empty (no more cards) */
 .deckbox.empty {
   background: #999;
   color: #222;
-  cursor: default;
+  cursor: default;               /* Make it clear it’s not clickable anymore */
 }
 
+/*The area where dealt cards appear */
 .hand {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: wrap;               /* Let cards wrap into new rows if needed */
+  gap: 10px;                     /* Even spacing between cards */
   justify-content: center;
   margin-top: 20px;
 }
 
+/* Individual playing card */
 .card {
   width: 60px;
   height: 90px;
@@ -89,12 +100,14 @@ h1 {
   cursor: pointer;
 }
 
+/* Highlight a picked/selected card */
 .card.picked {
-  border: 3px solid gold;
+  border: 3px solid gold;        /* Gold border = selected card */
 }
 
+/*Game status text below the cards */
 .status {
   margin-top: 20px;
   font-weight: bold;
-  color: #ddd;
+  color: #ddd;                   /* Light gray to match dark theme */
 }

@@ -5,18 +5,28 @@
   <title>Deck Manipulator</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- Statement of Authorship -->
+  <!--  Statement of Authorship:
+       This is my personal declaration that all the work in this project
+       is my own. It's required by the course to confirm academic honesty. -->
   <meta name="author" content="StAuth10244: I Geetanjali Bhagat, 000XXXXXXX certify that this material is my original work. No other person's work has been used without due acknowledgement. I have not made my work available to anyone else.">
 </head>
+
 <body>
+  <!--  This empty div is where our entire React app will appear.
+       React will take control of this area and fill it dynamically. -->
   <div id="root"></div>
 
-  <!-- React and Babel CDN -->
+  <!--  These scripts load React and ReactDOM directly from a CDN.
+       This allows us to use React without installing anything locally. -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!--  Babel lets the browser understand JSX (React’s special HTML-like syntax)
+       by converting it into regular JavaScript on the fly. -->
   <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  <!-- App Script -->
+  <!--  Finally, this is where our custom JavaScript code lives.
+       It’s loaded as a “text/babel” script so Babel can process the JSX. -->
   <script type="text/babel" src="app.js"></script>
 </body>
 </html>
